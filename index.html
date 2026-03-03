@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaipur Advanced Care Clinic | Book Appointment in 30 Seconds</title>
+<meta name="description" content="Jaipur Advanced Care Clinic — trusted multi-speciality clinic in Jaipur. Book same-day appointments online. Expert doctors for Cardiology, Dental, Pediatrics, Orthopedics & more.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--crimson:#C41E3A;--crimson-dark:#9E1830;--gold:#D4AF37;--deep:#1A0A00;--cream:#FFF8F0;--warm:#FFF2E0;--text:#2C1A0E;--muted:#7A6055;--border:rgba(212,175,55,0.2);}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+
+/* WHATSAPP */
+.whatsapp-float{position:fixed;bottom:90px;right:18px;z-index:9999;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,.5);transition:transform .2s;animation:wa-pulse 2.5s infinite;}
+.whatsapp-float:hover{transform:scale(1.1);animation:none;}
+@keyframes wa-pulse{0%,100%{box-shadow:0 4px 16px rgba(37,211,102,.5);}50%{box-shadow:0 4px 32px rgba(37,211,102,.8);}}
+.whatsapp-float svg{width:28px;height:28px;fill:white;}
+
+/* LANG TOGGLE */
+.lang-toggle{display:flex;background:white;border:2px solid var(--gold);border-radius:30px;overflow:hidden;}
+.lang-btn{padding:5px 15px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;background:transparent;transition:all .2s;color:var(--text);}
+.lang-btn.active{background:var(--gold);color:white;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:9000;background:rgba(255,248,240,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);height:64px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--crimson);line-height:1.1;flex-shrink:0;}
+.nav-logo small{display:block;font-size:10px;font-family:'DM Sans',sans-serif;color:var(--muted);font-weight:400;letter-spacing:1px;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:22px;}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text);transition:color .2s;}
+.nav-links a:hover{color:var(--crimson);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-cta{background:var(--crimson);color:white;padding:10px 18px;border-radius:6px;font-weight:700;font-size:14px;cursor:pointer;border:none;transition:background .2s;white-space:nowrap;}
+.nav-cta:hover{background:var(--crimson-dark);}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.nav-hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s;}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;z-index:8999;background:white;border-bottom:2px solid var(--border);padding:20px 24px;flex-direction:column;gap:14px;box-shadow:0 8px 24px rgba(0,0,0,.1);}
+.mobile-menu a,.mobile-menu button{font-size:16px;font-weight:600;color:var(--text);border:none;background:none;cursor:pointer;text-align:left;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06);}
+.mobile-menu .mob-book-btn{background:var(--crimson);color:white;padding:14px 20px;border-radius:8px;font-size:16px;font-weight:700;text-align:center;border:none;border-bottom:none;}
+.mobile-menu.open{display:flex;}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,var(--deep) 0%,#3D1A10 55%,#6B2D1A 100%);display:flex;align-items:center;padding:100px 40px 64px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-180px;width:680px;height:680px;background:radial-gradient(circle,rgba(212,175,55,.15) 0%,transparent 70%);pointer-events:none;}
+.hero-pattern{position:absolute;top:0;right:0;bottom:0;width:45%;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.hero-content{max-width:620px;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,.2);border:1px solid rgba(212,175,55,.4);color:var(--gold);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:22px;letter-spacing:.5px;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(30px,4.2vw,54px);font-weight:900;color:white;line-height:1.15;margin-bottom:18px;}
+.hero h1 em{color:var(--gold);font-style:normal;}
+.hero-sub{color:rgba(255,255,255,.75);font-size:17px;line-height:1.6;margin-bottom:32px;max-width:480px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:28px;}
+.btn-primary{background:var(--crimson);color:white;padding:16px 30px;border-radius:8px;font-weight:700;font-size:16px;cursor:pointer;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 20px rgba(196,30,58,.4);min-height:52px;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(196,30,58,.55);}
+.btn-secondary{background:transparent;color:white;padding:14px 24px;border-radius:8px;font-weight:600;font-size:15px;cursor:pointer;border:2px solid rgba(255,255,255,.35);transition:all .2s;min-height:52px;}
+.btn-secondary:hover{border-color:white;background:rgba(255,255,255,.08);}
+.hero-trust-strip{display:flex;flex-wrap:wrap;gap:16px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);}
+.hero-trust-item{display:flex;align-items:center;gap:7px;font-size:13px;color:rgba(255,255,255,.8);font-weight:500;}
+
+/* GOLD TRUST BAR */
+.trust-bar{background:var(--gold);padding:14px 32px;display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--deep);}
+
+/* SECTION COMMONS */
+section{padding:72px 32px;}
+.container{max-width:1100px;margin:0 auto;}
+.section-header{text-align:center;margin-bottom:52px;}
+.section-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--crimson);margin-bottom:10px;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,38px);font-weight:700;color:var(--deep);line-height:1.2;}
+.section-sub{font-size:15px;color:var(--muted);margin-top:10px;max-width:500px;margin-left:auto;margin-right:auto;}
+
+/* DOCTORS */
+.doctors-section{background:white;}
+.doctors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;}
+.doctor-card{background:var(--cream);border-radius:16px;overflow:hidden;border:1px solid var(--border);transition:box-shadow .3s;}
+.doctor-card:hover{box-shadow:0 10px 40px rgba(0,0,0,.1);}
+.doc-header{background:linear-gradient(160deg,var(--crimson) 0%,#8B0B22 100%);padding:24px 22px;display:flex;align-items:flex-start;gap:16px;position:relative;overflow:hidden;}
+.doc-header::after{content:'';position:absolute;bottom:-30px;right:-30px;width:100px;height:100px;background:rgba(212,175,55,.15);border-radius:50%;}
+.doc-avi{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(212,175,55,.5);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;}
+.doc-head-info .doc-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:white;}
+.doc-head-info .doc-qual{font-size:13px;color:rgba(255,255,255,.9);font-weight:700;margin-top:3px;}
+.doc-head-info .doc-spec{font-size:12px;color:rgba(255,255,255,.65);margin-top:2px;}
+.doc-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;}
+.doc-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px;}
+.doc-badge.exp{background:var(--gold);color:var(--deep);}
+.doc-badge.avail{background:#25D366;color:white;}
+.doc-body{padding:18px 22px;}
+.doc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.doc-tag{background:rgba(196,30,58,.08);color:var(--crimson);font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px;border:1px solid rgba(196,30,58,.15);}
+.doc-creds{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px;}
+.cred{display:flex;align-items:center;gap:8px;}
+.cred-icon{width:30px;height:30px;background:var(--crimson);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.cred-val{font-size:14px;font-weight:700;color:var(--deep);}
+.cred-text{font-size:11px;color:var(--muted);}
+.doc-book-btn{width:100%;padding:13px;background:var(--crimson);color:white;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.doc-book-btn:hover{background:var(--crimson-dark);}
+
+/* SERVICES */
+.services-section{background:var(--warm);}
+.services-layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;}
+.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.service-card{background:white;border-radius:14px;padding:20px 17px;border:1px solid var(--border);transition:all .25s;cursor:pointer;position:relative;overflow:hidden;}
+.service-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--crimson);transform:scaleY(0);transition:transform .25s;transform-origin:top;}
+.service-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.09);}
+.service-card:hover::before{transform:scaleY(1);}
+.svc-icon{font-size:28px;margin-bottom:10px;}
+.svc-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--deep);margin-bottom:5px;}
+.svc-desc{font-size:12px;color:var(--muted);line-height:1.55;}
+.svc-chip{display:inline-block;margin-top:9px;font-size:10px;font-weight:800;color:var(--gold);letter-spacing:.5px;text-transform:uppercase;}
+.conditions-panel{background:white;border-radius:16px;padding:28px;border:1px solid var(--border);}
+.conditions-panel h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--deep);margin-bottom:18px;}
+.conditions-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.conditions-list li{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--cream);border-radius:9px;border-left:3px solid var(--crimson);font-size:14px;font-weight:500;color:var(--text);transition:background .2s;cursor:default;}
+.conditions-list li:hover{background:rgba(196,30,58,.06);}
+.cond-icon{font-size:18px;width:26px;text-align:center;}
+
+/* WHY US */
+.whyus-section{background:white;}
+.whyus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;}
+.why-card{background:var(--cream);border-radius:14px;padding:26px 20px;border:1px solid var(--border);text-align:center;transition:all .25s;}
+.why-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.09);}
+.why-icon{font-size:34px;margin-bottom:12px;}
+.why-title{font-weight:700;font-size:15px;color:var(--deep);margin-bottom:6px;}
+.why-desc{font-size:13px;color:var(--muted);line-height:1.55;}
+
+/* TESTIMONIALS */
+.testimonials-section{background:var(--warm);}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px;}
+.testi-card{background:white;border-radius:16px;padding:24px;border:1px solid var(--border);position:relative;overflow:hidden;}
+.testi-card::before{content:'"';position:absolute;top:8px;right:16px;font-family:'Playfair Display',serif;font-size:68px;color:var(--gold);opacity:.15;line-height:1;pointer-events:none;}
+.stars{color:var(--gold);font-size:15px;margin-bottom:10px;letter-spacing:1px;}
+.testi-text{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:16px;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-avi{width:44px;height:44px;border-radius:50%;background:var(--crimson);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:white;border:2px solid var(--gold);flex-shrink:0;}
+.testi-name{font-weight:700;font-size:14px;color:var(--deep);}
+.testi-loc{font-size:12px;color:var(--muted);margin-top:1px;}
+.testi-verified{font-size:11px;color:#16a34a;font-weight:600;margin-top:2px;}
+
+/* BOOKING */
+.booking-section{background:linear-gradient(135deg,var(--deep) 0%,#3D1A10 100%);position:relative;overflow:hidden;}
+.booking-section::before{content:'';position:absolute;top:-150px;right:-150px;width:500px;height:500px;background:radial-gradient(circle,rgba(212,175,55,.1) 0%,transparent 70%);}
+.booking-inner{max-width:660px;margin:0 auto;position:relative;z-index:1;}
+.booking-section .section-title{color:white;}
+.booking-section .section-sub{color:rgba(255,255,255,.6);}
+.booking-section .section-tag{color:var(--gold);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:34px;}
+.form-group{display:flex;flex-direction:column;}
+.form-group.full{grid-column:1/-1;}
+.form-group label{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:6px;}
+.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:14px 14px;font-family:'DM Sans',sans-serif;font-size:15px;color:white;outline:none;transition:border-color .2s;-webkit-appearance:none;}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.3);}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);}
+.form-group select{color:rgba(255,255,255,.85);}
+.form-group select option{background:#2C1A0E;color:white;}
+.form-group textarea{resize:vertical;min-height:82px;}
+.form-submit{width:100%;margin-top:16px;padding:18px;background:var(--crimson);color:white;border:none;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:17px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 20px rgba(196,30,58,.4);min-height:58px;}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(196,30,58,.6);}
+.form-submit:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.form-note{text-align:center;font-size:12px;color:rgba(255,255,255,.35);margin-top:10px;}
+.success-msg{display:none;margin-top:16px;background:rgba(22,163,74,.18);border:1px solid #16a34a;color:#4ade80;padding:18px 20px;border-radius:10px;text-align:center;font-weight:600;font-size:15px;}
+
+/* LOCAL SEO */
+.seo-section{background:white;padding:64px 32px;}
+.seo-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+.seo-text .section-tag{display:block;margin-bottom:10px;}
+.seo-text h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--deep);margin-bottom:14px;line-height:1.3;}
+.seo-text p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:20px;}
+.address-block{background:var(--cream);border-radius:12px;padding:20px;border:1px solid var(--border);}
+.address-row{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--text);padding:9px 0;border-bottom:1px solid var(--border);}
+.address-row:last-child{border-bottom:none;}
+.address-row .aicon{font-size:17px;flex-shrink:0;margin-top:1px;}
+.address-row strong{font-weight:700;display:block;margin-bottom:2px;}
+.map-container{border-radius:14px;overflow:hidden;border:2px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,.08);}
+.map-container iframe{width:100%;height:320px;border:none;display:block;}
+
+/* FOOTER */
+footer{background:var(--deep);color:rgba(255,255,255,.6);padding:52px 32px 28px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:32px;max-width:1100px;margin:0 auto;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1);}
+.footer-brand .f-logo{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:white;margin-bottom:10px;}
+.footer-brand .f-tagline{font-size:13px;line-height:1.7;margin-bottom:16px;}
+.social-row{display:flex;gap:10px;}
+.social-btn{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:16px;transition:background .2s;}
+.social-btn:hover{background:var(--crimson);}
+.footer-col h4{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.footer-col ul li a{font-size:13px;color:rgba(255,255,255,.55);transition:color .2s;}
+.footer-col ul li a:hover{color:white;}
+.footer-hours{display:flex;flex-direction:column;gap:8px;}
+.hour-row{display:flex;justify-content:space-between;font-size:13px;}
+.hour-row .day{color:rgba(255,255,255,.5);}
+.hour-row .time{color:white;font-weight:600;}
+.footer-open{margin-top:16px;padding:10px 14px;background:rgba(37,211,102,.12);border-radius:8px;border:1px solid rgba(37,211,102,.25);font-size:13px;color:#4ade80;font-weight:600;}
+.footer-bottom{max-width:1100px;margin:22px auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;}
+.footer-bottom a{color:rgba(255,255,255,.4);transition:color .2s;}
+.footer-bottom a:hover{color:white;}
+
+/* RESPONSIVE */
+@media(max-width:960px){.services-layout{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr 1fr;}.seo-inner{grid-template-columns:1fr;}}
+@media(max-width:768px){
+  nav{padding:0 16px;height:60px;}
+  .nav-links{display:none;}
+  .nav-hamburger{display:flex;}
+  .nav-logo small{display:none;}
+  .nav-cta{display:none;}
+  .hero{padding:80px 20px 52px;}
+  .hero h1{font-size:clamp(26px,7.5vw,40px);}
+  .hero-sub{font-size:15px;}
+  section{padding:52px 20px;}
+  .seo-section{padding:52px 20px;}
+  .form-grid{grid-template-columns:1fr;}
+  .form-group.full{grid-column:1;}
+  .trust-bar{gap:14px;padding:12px 16px;}
+  .trust-item{font-size:12px;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .whatsapp-float{bottom:18px;right:14px;width:50px;height:50px;}
+  .services-grid{grid-template-columns:1fr;}
+}
+@media(max-width:420px){
+  .hero-btns{flex-direction:column;align-items:stretch;}
+  .btn-primary,.btn-secondary{width:100%;justify-content:center;}
+  .doctors-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a class="whatsapp-float" href="https://wa.me/919785124522?text=Hi%2C%20I%20want%20to%20book%20an%20appointment" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 0C7.164 0 0 7.164 0 16c0 2.82.733 5.46 2.01 7.762L0 32l8.48-2.22A15.93 15.93 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm8.28 22.17c-.36.99-1.77 1.8-2.88 2.03-.77.16-1.77.29-5.15-1.1-4.32-1.75-7.1-6.11-7.31-6.39-.21-.28-1.73-2.3-1.73-4.39 0-2.09 1.09-3.12 1.48-3.54.36-.39.79-.49 1.05-.49.26 0 .52 0 .75.01.24.01.57-.09.89.68.33.79 1.12 2.74 1.22 2.94.1.2.17.44.03.71-.13.26-.2.43-.39.66-.2.23-.42.52-.6.69-.2.19-.41.39-.17.77.24.38 1.07 1.76 2.3 2.85 1.58 1.41 2.9 1.85 3.31 2.06.41.21.65.18.89-.11.24-.29 1.03-1.2 1.3-1.61.28-.41.55-.34.93-.2.38.13 2.41 1.13 2.82 1.34.41.21.68.31.78.48.1.18.1 1.03-.25 2.01z"/></svg>
+</a>
+
+<!-- STICKY NAV -->
+<nav id="main-nav">
+  <a href="#home" class="nav-logo">Jaipur Advanced Care Clinic<small>Multi-Specialty Healthcare</small></a>
+  <div class="nav-links">
+    <a href="#services" id="nl-services">Services</a>
+    <a href="#doctors" id="nl-doctors">Doctors</a>
+    <a href="#testimonials" id="nl-testi">Patients</a>
+    <a href="#seo-section" id="nl-contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिं</button>
+    </div>
+    <button class="nav-cta" id="nav-cta" onclick="scrollToId('booking')">Book Appointment</button>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#doctors" onclick="toggleMenu()">Doctors</a>
+  <a href="#testimonials" onclick="toggleMenu()">Patients</a>
+  <a href="#seo-section" onclick="toggleMenu()">Contact</a>
+  <button class="mob-book-btn" onclick="scrollToId('booking');toggleMenu();">📅 Book Appointment Now</button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge" id="hero-badge">🏥 Jaipur's Trusted Multi-Specialty Clinic</div>
+    <h1 id="hero-h1">Expert Medical Care <em style="color:var(--gold);font-style:normal">Without Long Waiting</em> — Book in 30 Seconds</h1>
+    <p class="hero-sub" id="hero-sub">Same-day appointments available. Trusted by 12,000+ patients in Jaipur.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" id="btn1" onclick="scrollToId('booking')">📅 Book Appointment Now</button>
+      <a href="tel:+919785124522"><button class="btn-secondary" id="btn2">📞 Call Clinic</button></a>
+    </div>
+    <div class="hero-trust-strip">
+      <div class="hero-trust-item">⭐ <span id="hts1">4.9/5 Patient Rating</span></div>
+      <div class="hero-trust-item">🏥 <span id="hts2">15+ Years Experience</span></div>
+      <div class="hero-trust-item">👨‍⚕️ <span id="hts3">8+ Specialist Doctors</span></div>
+      <div class="hero-trust-item">🕒 <span id="hts4">Open 7 Days a Week</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar" id="trust-bar"></div>
+
+<!-- DOCTORS -->
+<section class="doctors-section" id="doctors">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag" id="doc-tag">Our Specialists</div>
+      <h2 class="section-title" id="doc-title">Meet Our Doctors</h2>
+      <p class="section-sub" id="doc-sub">Board-certified specialists ready to see you today.</p>
+    </div>
+    <div class="doctors-grid" id="doctors-grid"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag" id="svc-tag">What We Treat</div>
+      <h2 class="section-title" id="svc-title">Our Medical Services</h2>
+    </div>
+    <div class="services-layout">
+      <div class="services-grid" id="svcs-grid"></div>
+      <div class="conditions-panel">
+        <h3 id="cond-title">Common Conditions We Treat</h3>
+        <ul class="conditions-list" id="cond-list"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="whyus-section" id="whyus">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag" id="why-tag">Why Choose Us</div>
+      <h2 class="section-title" id="why-title">Why Patients Choose Us</h2>
+    </div>
+    <div class="whyus-grid" id="whyus-grid"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag" id="testi-tag">Patient Stories</div>
+      <h2 class="section-title" id="testi-title">What Our Patients Say</h2>
+      <p class="section-sub" id="testi-sub">Real reviews from real patients in Jaipur.</p>
+    </div>
+    <div class="testi-grid" id="testi-grid"></div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="booking-section" id="booking">
+  <div class="booking-inner">
+    <div class="section-header">
+      <div class="section-tag" id="book-tag">Book Now</div>
+      <h2 class="section-title" id="book-title">Book Your Appointment</h2>
+      <p class="section-sub" id="book-sub">Fill in your details. Our team will call you within 15 minutes.</p>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label id="lbl-name">Full Name</label>
+        <input type="text" id="f-name" placeholder="Your full name" autocomplete="name"/>
+      </div>
+      <div class="form-group">
+        <label id="lbl-phone">Mobile Number</label>
+        <input type="tel" id="f-phone" placeholder="+91 97851 24522" autocomplete="tel"/>
+      </div>
+      <div class="form-group">
+        <label id="lbl-dept">Department</label>
+        <select id="f-dept"></select>
+      </div>
+      <div class="form-group">
+        <label id="lbl-date">Preferred Date</label>
+        <input type="date" id="f-date"/>
+      </div>
+      <div class="form-group full">
+        <label id="lbl-msg">Message / Symptoms (Optional)</label>
+        <textarea id="f-msg" placeholder="Describe your symptoms briefly..."></textarea>
+      </div>
+    </div>
+    <button class="form-submit" id="f-submit" onclick="submitForm()">✅ Confirm Appointment</button>
+    <p class="form-note" id="f-note">🔒 Your information is 100% confidential. We never share your data.</p>
+    <div class="success-msg" id="success-msg">✅ Appointment request received. Our team will call you within 15 minutes.</div>
+  </div>
+</section>
+
+<!-- LOCAL SEO + MAP -->
+<section class="seo-section" id="seo-section">
+  <div class="seo-inner">
+    <div class="seo-text">
+      <span class="section-tag" id="seo-tag">Find Us</span>
+      <h2 id="seo-title">Jaipur's Leading Multi-Speciality Clinic</h2>
+      <p id="seo-para">Jaipur Advanced Care Clinic is one of the leading multi-speciality clinics in Jaipur offering affordable and reliable medical treatment. Located in Tonk Road, Durgapura, we provide expert healthcare services with modern facilities and easy online appointment booking.</p>
+      <div class="address-block">
+        <div class="address-row"><span class="aicon">📍</span><div><strong id="addr-label">Address</strong>bansur,<br>Kotputli, Rajasthan — 301402</div></div>
+        <div class="address-row"><span class="aicon">📞</span><div><strong id="phone-label">Phone</strong><a href="tel:+91785124522" style="color:var(--crimson);font-weight:600;">+91 97851 24522</a></div></div>
+        <div class="address-row"><span class="aicon">✉️</span><div><strong id="email-label">Email</strong><a href="mailto:sach.ent9@gmail.com" style="color:var(--crimson);font-weight:600;">sach.ent9@gmail.com</a></div></div>
+        <div class="address-row"><span class="aicon">🕐</span><div><strong id="hours-label">Working Hours</strong><span id="hours-text">Mon–Sat: 9:00 AM – 8:00 PM &nbsp;|&nbsp; Sun: 10:00 AM – 2:00 PM</span></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.862349!2d75.8033!3d26.8344!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db5b02b6631d1%3A0x1b0a4339c5fcb2f1!2sDurgapura%2C%20Jaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Clinic Location on Google Maps"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="f-logo">Jaipur Advanced Care Clinic</div>
+      <p class="f-tagline">Expert medical care, easy online booking, and affordable treatment — under one roof in Jaipur.</p>
+      <div class="social-row">
+        <a class="social-btn" href="#" title="Facebook" aria-label="Facebook">📘</a>
+        <a class="social-btn" href="#" title="Instagram" aria-label="Instagram">📸</a>
+        <a class="social-btn" href="#" title="YouTube" aria-label="YouTube">▶️</a>
+        <a class="social-btn" href="https://wa.me/919785124522" title="WhatsApp" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 id="fl-quick">Quick Links</h4>
+      <ul>
+        <li><a href="#home" id="fl-home">Home</a></li>
+        <li><a href="#services" id="fl-svc">Services</a></li>
+        <li><a href="#doctors" id="fl-doc">Doctors</a></li>
+        <li><a href="#testimonials" id="fl-rev">Reviews</a></li>
+        <li><a href="#booking" id="fl-book">Book Appointment</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 id="fl-spec-head">Specialties</h4>
+      <ul id="fl-spec-list"></ul>
+    </div>
+    <div class="footer-col">
+      <h4 id="fl-hours-head">Working Hours</h4>
+      <div class="footer-hours">
+        <div class="hour-row"><span class="day" id="fh1d">Mon – Fri</span><span class="time">9 AM – 8 PM</span></div>
+        <div class="hour-row"><span class="day" id="fh2d">Saturday</span><span class="time">9 AM – 8 PM</span></div>
+        <div class="hour-row"><span class="day" id="fh3d">Sunday</span><span class="time">10 AM – 2 PM</span></div>
+      </div>
+      <div class="footer-open">🟢 <span id="fl-open">Open Now</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 This is just a dummy website - for more info contact me...Thank You</span>
+    <span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+/* ======== DATA ======== */
+const T = {
+  en:{
+    heroBadge:"🏥 Jaipur's Trusted Multi-Specialty Clinic",
+    heroH1:'Expert Medical Care <em style="color:var(--gold);font-style:normal">Without Long Waiting</em> — Book in 30 Seconds',
+    heroSub:"Same-day appointments available. Trusted by 12,000+ patients in Jaipur.",
+    btn1:"📅 Book Appointment Now", btn2:"📞 Call Clinic",
+    hts:["4.9/5 Patient Rating","15+ Years Experience","8+ Specialist Doctors","Open 7 Days a Week"],
+    trust:["✅ NABH Accredited","⚡ 30-Second Booking","🕐 Open 7 Days","💰 Affordable Prices","🚑 Emergency Support"],
+    docTag:"Our Specialists", docTitle:"Meet Our Doctors", docSub:"Board-certified specialists ready to see you today.",
+    doctors:[
+      {avi:"👨‍⚕️",name:"Dr. Rajesh Sharma",qual:"MBBS, MD (Internal Medicine)",spec:"General Medicine & Diabetology",exp:"15+ Yrs Exp",avail:"Available Today",tags:["SMS Medical College","Gold Medalist","Internal Medicine"],pats:"8,200+",rating:"4.9★",btn:"Book with Dr. Sharma"},
+      {avi:"👩‍⚕️",name:"Dr. Priya Agarwal",qual:"MBBS, MS (Obs & Gynae)",spec:"Women's Health & Obstetrics",exp:"11+ Yrs Exp",avail:"Available Today",tags:["RNT Medical College","Laparoscopy Expert","High-Risk Pregnancies"],pats:"5,100+",rating:"4.8★",btn:"Book with Dr. Agarwal"},
+      {avi:"👨‍⚕️",name:"Dr. Sunil Verma",qual:"MBBS, DNB (Orthopedics)",spec:"Orthopedics & Joint Surgery",exp:"13+ Yrs Exp",avail:"Available Today",tags:["AIIMS Trained","Joint Replacement","Sports Medicine"],pats:"6,400+",rating:"4.9★",btn:"Book with Dr. Verma"},
+    ],
+    svcTag:"What We Treat", svcTitle:"Our Medical Services",
+    svcs:[
+      {icon:"🫀",title:"Cardiology",desc:"ECG, BP management & heart checkups.",chip:"SPECIALIST AVAILABLE"},
+      {icon:"🦷",title:"Dental Care",desc:"Cleaning, fillings & smile makeovers.",chip:"WALK-INS WELCOME"},
+      {icon:"👶",title:"Pediatrics",desc:"Child health, vaccines & growth care.",chip:"CHILD-FRIENDLY"},
+      {icon:"🦴",title:"Orthopedics",desc:"Joint pain, fractures & physiotherapy.",chip:"SAME-DAY X-RAY"},
+      {icon:"🧠",title:"Neurology",desc:"Headache, seizures & nerve care.",chip:"EXPERT SPECIALIST"},
+      {icon:"💊",title:"General Medicine",desc:"Fever, diabetes, thyroid & checkups.",chip:"OPEN 7 DAYS"},
+    ],
+    condTitle:"Common Conditions We Treat",
+    conditions:[{icon:"🌡️",label:"Fever & Infection"},{icon:"🩸",label:"Diabetes & Thyroid"},{icon:"🦴",label:"Joint & Bone Pain"},{icon:"🌿",label:"Skin & Allergy Issues"},{icon:"👩",label:"Women's Health"},{icon:"🍼",label:"Child Care"}],
+    whyTag:"Why Choose Us", whyTitle:"Why Patients Choose Us",
+    whys:[
+      {icon:"⚡",title:"30-Second Booking",desc:"Book your slot instantly — no phone calls needed."},
+      {icon:"🏅",title:"Experienced Specialists",desc:"Board-certified doctors with 10–15+ years of practice."},
+      {icon:"💰",title:"Affordable Consultation",desc:"Quality care at prices every family can afford."},
+      {icon:"🔬",title:"Modern Diagnostics",desc:"In-house lab, X-ray, ECG & ultrasound."},
+      {icon:"🚑",title:"Emergency Support",desc:"Urgent care available — same-day slots reserved daily."},
+    ],
+    testiTag:"Patient Stories", testiTitle:"What Our Patients Say", testiSub:"Real reviews from real patients in Jaipur.",
+    testis:[
+      {init:"R",name:"Ramesh Gupta",loc:"Vaishali Nagar, Jaipur",stars:5,text:"Dr. Sharma diagnosed my condition in the very first visit. No unnecessary tests. Got my report the same day. Highly recommend this clinic.",verified:"✅ Verified Patient"},
+      {init:"P",name:"Priya Mehta",loc:"Malviya Nagar, Jaipur",stars:5,text:"Came here during my pregnancy. Dr. Agarwal made me feel completely at ease. Very clean clinic, professional staff, and they actually pick up the phone!",verified:"✅ Verified Patient"},
+      {init:"A",name:"Anil Kumar Verma",loc:"C-Scheme, Jaipur",stars:5,text:"Booked my appointment in under 1 minute on WhatsApp. Doctor was on time, explained everything clearly. This is how clinics should work.",verified:"✅ Verified Patient"},
+      {init:"S",name:"Sunita Rajput",loc:"Mansarovar, Jaipur",stars:5,text:"My son had a bad knee injury. Dr. Verma showed us the X-ray and explained the treatment plan in detail. My son is back playing cricket!",verified:"✅ Verified Patient"},
+    ],
+    bookTag:"Book Now", bookTitle:"Book Your Appointment", bookSub:"Fill in your details. Our team will call you within 15 minutes.",
+    lblName:"Full Name", lblPhone:"Mobile Number", lblDept:"Department", lblDate:"Preferred Date", lblMsg:"Message / Symptoms (Optional)",
+    depts:["Select Department","General Medicine","Cardiology","Dental","Pediatrics","Orthopedics","Neurology","Women's Health"],
+    submitBtn:"✅ Confirm Appointment", formNote:"🔒 Your information is 100% confidential. We never share your data.",
+    successMsg:"✅ Appointment request received. Our team will call you within 15 minutes.",
+    seoTag:"Find Us", seoTitle:"Jaipur's Leading Multi-Speciality Clinic",
+    seoPara:"Jaipur Advanced Care Clinic is one of the leading multi-speciality clinics in Jaipur offering affordable and reliable medical treatment. Located in Tonk Road, Durgapura, we provide expert healthcare services with modern facilities and easy online appointment booking.",
+    addrLabel:"Address", phoneLabel:"Phone", emailLabel:"Email", hoursLabel:"Working Hours",
+    navCta:"Book Appointment", nlSvcs:"Services", nlDocs:"Doctors", nlTesti:"Patients", nlContact:"Contact",
+    flQuick:"Quick Links", flHome:"Home", flSvc:"Services", flDoc:"Doctors", flRev:"Reviews", flBook:"Book Appointment",
+    flSpec:"Specialties", flSpecList:["General Medicine","Cardiology","Dental","Pediatrics","Orthopedics","Neurology"],
+    flHours:"Working Hours", fh1:"Mon – Fri", fh2:"Saturday", fh3:"Sunday", flOpen:"Open Now",
+  },
+  hi:{
+    heroBadge:"🏥 जयपुर का भरोसेमंद मल्टी-स्पेशलिटी क्लिनिक",
+    heroH1:'लंबे इंतज़ार के बिना <em style="color:var(--gold);font-style:normal">विशेषज्ञ इलाज</em> — 30 सेकंड में अपॉइंटमेंट बुक करें',
+    heroSub:"सेम-डे अपॉइंटमेंट उपलब्ध। जयपुर में 12,000+ मरीज़ों का विश्वास।",
+    btn1:"📅 अभी अपॉइंटमेंट बुक करें", btn2:"📞 क्लिनिक कॉल करें",
+    hts:["4.9/5 मरीज़ रेटिंग","15+ वर्षों का अनुभव","8+ विशेषज्ञ डॉक्टर","सप्ताह में 7 दिन खुला"],
+    trust:["✅ NABH मान्यता प्राप्त","⚡ 30 सेकंड बुकिंग","🕐 7 दिन खुला","💰 किफायती दाम","🚑 इमरजेंसी सपोर्ट"],
+    docTag:"हमारे विशेषज्ञ", docTitle:"हमारे डॉक्टरों से मिलें", docSub:"प्रमाणित विशेषज्ञ — आज आपसे मिलने के लिए तैयार।",
+    doctors:[
+      {avi:"👨‍⚕️",name:"डॉ. राजेश शर्मा",qual:"MBBS, MD (आंतरिक चिकित्सा)",spec:"सामान्य चिकित्सा और मधुमेह",exp:"15+ वर्ष अनुभव",avail:"आज उपलब्ध",tags:["SMS मेडिकल कॉलेज","गोल्ड मेडलिस्ट","आंतरिक चिकित्सा"],pats:"8,200+",rating:"4.9★",btn:"डॉ. शर्मा से बुक करें"},
+      {avi:"👩‍⚕️",name:"डॉ. प्रिया अग्रवाल",qual:"MBBS, MS (स्त्री रोग)",spec:"महिला स्वास्थ्य और प्रसूति",exp:"11+ वर्ष अनुभव",avail:"आज उपलब्ध",tags:["RNT मेडिकल कॉलेज","लेप्रोस्कोपी विशेषज्ञ","हाई-रिस्क प्रेग्नेंसी"],pats:"5,100+",rating:"4.8★",btn:"डॉ. अग्रवाल से बुक करें"},
+      {avi:"👨‍⚕️",name:"डॉ. सुनील वर्मा",qual:"MBBS, DNB (हड्डी रोग)",spec:"ऑर्थोपेडिक्स और जोड़ सर्जरी",exp:"13+ वर्ष अनुभव",avail:"आज उपलब्ध",tags:["AIIMS प्रशिक्षित","जोड़ प्रत्यारोपण","स्पोर्ट्स मेडिसिन"],pats:"6,400+",rating:"4.9★",btn:"डॉ. वर्मा से बुक करें"},
+    ],
+    svcTag:"हम क्या इलाज करते हैं", svcTitle:"हमारी मेडिकल सेवाएं",
+    svcs:[
+      {icon:"🫀",title:"हृदय रोग",desc:"ECG, ब्लड प्रेशर और हार्ट चेकअप।",chip:"विशेषज्ञ उपलब्ध"},
+      {icon:"🦷",title:"दंत चिकित्सा",desc:"सफाई, फिलिंग और स्माइल मेकओवर।",chip:"बिना अपॉइंटमेंट"},
+      {icon:"👶",title:"बाल रोग",desc:"बच्चों की देखभाल और टीकाकरण।",chip:"बच्चों के लिए"},
+      {icon:"🦴",title:"हड्डी रोग",desc:"जोड़ों का दर्द, फ्रैक्चर, फिजियोथेरेपी।",chip:"उसी दिन X-RAY"},
+      {icon:"🧠",title:"न्यूरोलॉजी",desc:"सिरदर्द, दौरे और तंत्रिका देखभाल।",chip:"विशेषज्ञ"},
+      {icon:"💊",title:"सामान्य चिकित्सा",desc:"बुखार, मधुमेह, थायरॉइड और चेकअप।",chip:"7 दिन खुला"},
+    ],
+    condTitle:"हम इन बीमारियों का इलाज करते हैं",
+    conditions:[{icon:"🌡️",label:"बुखार और संक्रमण"},{icon:"🩸",label:"मधुमेह और थायरॉइड"},{icon:"🦴",label:"जोड़ों और हड्डियों का दर्द"},{icon:"🌿",label:"त्वचा और एलर्जी"},{icon:"👩",label:"महिला स्वास्थ्य"},{icon:"🍼",label:"बाल देखभाल"}],
+    whyTag:"हमें क्यों चुनें", whyTitle:"मरीज़ हमें क्यों चुनते हैं",
+    whys:[
+      {icon:"⚡",title:"30 सेकंड बुकिंग",desc:"बिना फोन किए तुरंत अपना स्लॉट बुक करें।"},
+      {icon:"🏅",title:"अनुभवी विशेषज्ञ",desc:"10–15+ वर्षों के अनुभव वाले प्रमाणित डॉक्टर।"},
+      {icon:"💰",title:"किफायती परामर्श",desc:"हर परिवार की पहुंच में बेहतरीन स्वास्थ्य सेवा।"},
+      {icon:"🔬",title:"आधुनिक जांच",desc:"इन-हाउस लैब, X-ray, ECG और अल्ट्रासाउंड।"},
+      {icon:"🚑",title:"इमरजेंसी सपोर्ट",desc:"रोज़ाना अर्जेंट केयर स्लॉट आरक्षित।"},
+    ],
+    testiTag:"मरीज़ों की बातें", testiTitle:"हमारे मरीज़ क्या कहते हैं", testiSub:"जयपुर के असली मरीज़ों की असली समीक्षाएं।",
+    testis:[
+      {init:"र",name:"रमेश गुप्ता",loc:"वैशाली नगर, जयपुर",stars:5,text:"डॉ. शर्मा ने पहली ही विज़िट में मेरी बीमारी पहचान ली। उसी दिन रिपोर्ट मिली। जयपुर में सभी को यह क्लिनिक सुझाऊंगा।",verified:"✅ सत्यापित मरीज़"},
+      {init:"प्र",name:"प्रिया मेहता",loc:"मालवीय नगर, जयपुर",stars:5,text:"प्रेग्नेंसी के दौरान डॉ. अग्रवाल ने बहुत हौसला दिया। क्लिनिक बहुत साफ है और स्टाफ फोन उठाता है!",verified:"✅ सत्यापित मरीज़"},
+      {init:"अ",name:"अनिल कुमार वर्मा",loc:"सी-स्कीम, जयपुर",stars:5,text:"WhatsApp पर 1 मिनट में अपॉइंटमेंट मिल गई। डॉक्टर समय पर थे, सब कुछ समझाया। 10/10!",verified:"✅ सत्यापित मरीज़"},
+      {init:"सु",name:"सुनीता राजपूत",loc:"मानसरोवर, जयपुर",stars:5,text:"बेटे के घुटने की चोट के लिए आए। डॉ. वर्मा ने X-ray दिखाकर पूरा इलाज समझाया। बेटा अब ठीक है!",verified:"✅ सत्यापित मरीज़"},
+    ],
+    bookTag:"अभी बुक करें", bookTitle:"अपना अपॉइंटमेंट बुक करें", bookSub:"अपनी जानकारी भरें। हमारी टीम 15 मिनट में कॉल करेगी।",
+    lblName:"पूरा नाम", lblPhone:"मोबाइल नंबर", lblDept:"विभाग", lblDate:"पसंदीदा तारीख", lblMsg:"संदेश / लक्षण (वैकल्पिक)",
+    depts:["विभाग चुनें","सामान्य चिकित्सा","हृदय रोग","दंत चिकित्सा","बाल रोग","हड्डी रोग","न्यूरोलॉजी","महिला स्वास्थ्य"],
+    submitBtn:"✅ अपॉइंटमेंट कन्फर्म करें", formNote:"🔒 आपकी जानकारी पूरी तरह सुरक्षित है।",
+    successMsg:"✅ अपॉइंटमेंट अनुरोध मिला। हमारी टीम 15 मिनट में आपको कॉल करेगी।",
+    seoTag:"हमें खोजें", seoTitle:"जयपुर का प्रमुख मल्टी-स्पेशलिटी क्लिनिक",
+    seoPara:"जयपुर एडवांस्ड केयर क्लिनिक जयपुर के अग्रणी मल्टी-स्पेशलिटी क्लिनिकों में से एक है। टोंक रोड, दुर्गापुरा में स्थित, हम आधुनिक सुविधाओं और आसान ऑनलाइन अपॉइंटमेंट बुकिंग के साथ विशेषज्ञ स्वास्थ्य सेवाएं प्रदान करते हैं।",
+    addrLabel:"पता", phoneLabel:"फोन", emailLabel:"ईमेल", hoursLabel:"कार्य समय",
+    navCta:"अपॉइंटमेंट बुक करें", nlSvcs:"सेवाएं", nlDocs:"डॉक्टर", nlTesti:"मरीज़", nlContact:"संपर्क",
+    flQuick:"त्वरित लिंक", flHome:"होम", flSvc:"सेवाएं", flDoc:"डॉक्टर", flRev:"समीक्षाएं", flBook:"अपॉइंटमेंट बुक करें",
+    flSpec:"विशेषज्ञताएं", flSpecList:["सामान्य चिकित्सा","हृदय रोग","दंत चिकित्सा","बाल रोग","हड्डी रोग","न्यूरोलॉजी"],
+    flHours:"कार्य समय", fh1:"सोम – शुक्र", fh2:"शनिवार", fh3:"रविवार", flOpen:"अभी खुला है",
+  }
+};
+
+let currentLang = 'en';
+
+function setLang(lang){
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  const t = T[lang];
+
+  // Hero
+  document.getElementById('hero-badge').textContent = t.heroBadge;
+  document.getElementById('hero-h1').innerHTML = t.heroH1;
+  document.getElementById('hero-sub').textContent = t.heroSub;
+  document.getElementById('btn1').textContent = t.btn1;
+  document.getElementById('btn2').textContent = t.btn2;
+  ['hts1','hts2','hts3','hts4'].forEach((id,i)=>document.getElementById(id).textContent=t.hts[i]);
+
+  // Trust bar
+  document.getElementById('trust-bar').innerHTML = t.trust.map(x=>`<div class="trust-item">${x}</div>`).join('');
+
+  // Doctors
+  document.getElementById('doc-tag').textContent=t.docTag;
+  document.getElementById('doc-title').textContent=t.docTitle;
+  document.getElementById('doc-sub').textContent=t.docSub;
+  document.getElementById('doctors-grid').innerHTML=t.doctors.map(d=>`
+    <div class="doctor-card">
+      <div class="doc-header">
+        <div class="doc-avi">${d.avi}</div>
+        <div class="doc-head-info">
+          <div class="doc-name">${d.name}</div>
+          <div class="doc-qual">${d.qual}</div>
+          <div class="doc-spec">${d.spec}</div>
+          <div class="doc-badges">
+            <span class="doc-badge exp">${d.exp}</span>
+            <span class="doc-badge avail">🟢 ${d.avail}</span>
+          </div>
+        </div>
+      </div>
+      <div class="doc-body">
+        <div class="doc-tags">${d.tags.map(g=>`<span class="doc-tag">${g}</span>`).join('')}</div>
+        <div class="doc-creds">
+          <div class="cred"><div class="cred-icon">🏥</div><div><div class="cred-val">${d.pats}</div><div class="cred-text">${lang==='hi'?'मरीज़':'Patients'}</div></div></div>
+          <div class="cred"><div class="cred-icon">⭐</div><div><div class="cred-val">${d.rating}</div><div class="cred-text">${lang==='hi'?'रेटिंग':'Rating'}</div></div></div>
+        </div>
+        <button class="doc-book-btn" onclick="scrollToId('booking')">📅 ${d.btn}</button>
+      </div>
+    </div>`).join('');
+
+  // Services
+  document.getElementById('svc-tag').textContent=t.svcTag;
+  document.getElementById('svc-title').textContent=t.svcTitle;
+  document.getElementById('svcs-grid').innerHTML=t.svcs.map(s=>`
+    <div class="service-card" onclick="scrollToId('booking')">
+      <div class="svc-icon">${s.icon}</div>
+      <div class="svc-title">${s.title}</div>
+      <div class="svc-desc">${s.desc}</div>
+      <div class="svc-chip">★ ${s.chip}</div>
+    </div>`).join('');
+  document.getElementById('cond-title').textContent=t.condTitle;
+  document.getElementById('cond-list').innerHTML=t.conditions.map(c=>`<li><span class="cond-icon">${c.icon}</span>${c.label}</li>`).join('');
+
+  // Why Us
+  document.getElementById('why-tag').textContent=t.whyTag;
+  document.getElementById('why-title').textContent=t.whyTitle;
+  document.getElementById('whyus-grid').innerHTML=t.whys.map(w=>`
+    <div class="why-card">
+      <div class="why-icon">${w.icon}</div>
+      <div class="why-title">${w.title}</div>
+      <div class="why-desc">${w.desc}</div>
+    </div>`).join('');
+
+  // Testimonials
+  document.getElementById('testi-tag').textContent=t.testiTag;
+  document.getElementById('testi-title').textContent=t.testiTitle;
+  document.getElementById('testi-sub').textContent=t.testiSub;
+  document.getElementById('testi-grid').innerHTML=t.testis.map(ts=>`
+    <div class="testi-card">
+      <div class="stars">${'★'.repeat(ts.stars)}</div>
+      <div class="testi-text">"${ts.text}"</div>
+      <div class="testi-author">
+        <div class="testi-avi">${ts.init}</div>
+        <div>
+          <div class="testi-name">${ts.name}</div>
+          <div class="testi-loc">📍 ${ts.loc}</div>
+          <div class="testi-verified">${ts.verified}</div>
+        </div>
+      </div>
+    </div>`).join('');
+
+  // Booking
+  document.getElementById('book-tag').textContent=t.bookTag;
+  document.getElementById('book-title').textContent=t.bookTitle;
+  document.getElementById('book-sub').textContent=t.bookSub;
+  document.getElementById('lbl-name').textContent=t.lblName;
+  document.getElementById('lbl-phone').textContent=t.lblPhone;
+  document.getElementById('lbl-dept').textContent=t.lblDept;
+  document.getElementById('lbl-date').textContent=t.lblDate;
+  document.getElementById('lbl-msg').textContent=t.lblMsg;
+  document.getElementById('f-dept').innerHTML=t.depts.map((d,i)=>`<option value="${i===0?'':d}">${d}</option>`).join('');
+  document.getElementById('f-submit').textContent=t.submitBtn;
+  document.getElementById('f-note').textContent=t.formNote;
+
+  // SEO
+  document.getElementById('seo-tag').textContent=t.seoTag;
+  document.getElementById('seo-title').textContent=t.seoTitle;
+  document.getElementById('seo-para').textContent=t.seoPara;
+  document.getElementById('addr-label').textContent=t.addrLabel;
+  document.getElementById('phone-label').textContent=t.phoneLabel;
+  document.getElementById('email-label').textContent=t.emailLabel;
+  document.getElementById('hours-label').textContent=t.hoursLabel;
+
+  // Nav
+  document.getElementById('nav-cta').textContent=t.navCta;
+  document.getElementById('nl-services').textContent=t.nlSvcs;
+  document.getElementById('nl-doctors').textContent=t.nlDocs;
+  document.getElementById('nl-testi').textContent=t.nlTesti;
+  document.getElementById('nl-contact').textContent=t.nlContact;
+
+  // Footer
+  document.getElementById('fl-quick').textContent=t.flQuick;
+  document.getElementById('fl-home').textContent=t.flHome;
+  document.getElementById('fl-svc').textContent=t.flSvc;
+  document.getElementById('fl-doc').textContent=t.flDoc;
+  document.getElementById('fl-rev').textContent=t.flRev;
+  document.getElementById('fl-book').textContent=t.flBook;
+  document.getElementById('fl-spec-head').textContent=t.flSpec;
+  document.getElementById('fl-spec-list').innerHTML=t.flSpecList.map(s=>`<li><a href="#services">${s}</a></li>`).join('');
+  document.getElementById('fl-hours-head').textContent=t.flHours;
+  document.getElementById('fh1d').textContent=t.fh1;
+  document.getElementById('fh2d').textContent=t.fh2;
+  document.getElementById('fh3d').textContent=t.fh3;
+  document.getElementById('fl-open').textContent=t.flOpen;
+}
+
+function scrollToId(id){
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+}
+
+function toggleMenu(){
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+function submitForm(){
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const dept = document.getElementById('f-dept').value;
+  const date = document.getElementById('f-date').value;
+  const msg = document.getElementById('f-msg').value.trim();
+  const t = T[currentLang];
+
+  if(!name){
+    document.getElementById('f-name').focus();
+    alert(currentLang==='hi'?'कृपया अपना नाम भरें।':'Please enter your full name.');
+    return;
+  }
+  if(!phone||phone.replace(/\D/g,'').length<10){
+    document.getElementById('f-phone').focus();
+    alert(currentLang==='hi'?'कृपया सही मोबाइल नंबर भरें।':'Please enter a valid 10-digit mobile number.');
+    return;
+  }
+
+  const success = document.getElementById('success-msg');
+  success.textContent = t.successMsg;
+  success.style.display = 'block';
+  success.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+  ['f-name','f-phone','f-msg'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-date').value='';
+  document.getElementById('f-dept').selectedIndex=0;
+
+  const btn = document.getElementById('f-submit');
+  btn.disabled=true;
+  setTimeout(()=>{btn.disabled=false;success.style.display='none';},8000);
+
+  const waMsg=`Hi! I'd like to book an appointment.%0A%0A👤 Name: ${encodeURIComponent(name)}%0A📱 Phone: ${encodeURIComponent(phone)}%0A🏥 Dept: ${encodeURIComponent(dept||'General')}%0A📅 Date: ${encodeURIComponent(date||'Flexible')}%0A💬 Note: ${encodeURIComponent(msg||'—')}`;
+  setTimeout(()=>window.open(`https://wa.me/919785124522?text=${waMsg}`,'_blank'),600);
+}
+
+// Close mobile menu on outside tap
+document.addEventListener('click',e=>{
+  const menu=document.getElementById('mobile-menu');
+  const ham=document.getElementById('hamburger');
+  if(menu.classList.contains('open')&&!menu.contains(e.target)&&!ham.contains(e.target))menu.classList.remove('open');
+});
+
+// Min date
+document.getElementById('f-date').min=new Date().toISOString().split('T')[0];
+
+// Init
+setLang('en');
+</script>
+</body>
+</html>
